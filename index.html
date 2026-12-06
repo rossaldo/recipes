@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health Reset Recipes</title>
+<meta name="theme-color" content="#2f6b4f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Recipes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: a working kitchen reference. Cool sage paper, deep green ink, beetroot accent; one stripe colour per category. */
+:root{--bg:#eef1ec;--surface:#fff;--ink:#1b2620;--muted:#58655d;--line:#d5dbd3;--accent:#a3224f;--accent-ink:#fff;--leaf:#2f6b4f;--chip:#e3e9df;
+--c-breakfast:#c28a00;--c-lunch:#2f6b4f;--c-dinner:#a3224f;--c-sauces:#cf5a2a;--c-other:#58655d;
+--display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;--body:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101612;--surface:#18201b;--ink:#e8efe9;--muted:#9aa89e;--line:#2a352e;--accent:#e5799f;--accent-ink:#1a0d13;--leaf:#7cc4a1;--chip:#222d26;--c-breakfast:#e3b341;--c-lunch:#7cc4a1;--c-dinner:#e5799f;--c-sauces:#f08a5d;--c-other:#9aa89e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101612;--surface:#18201b;--ink:#e8efe9;--muted:#9aa89e;--line:#2a352e;--accent:#e5799f;--accent-ink:#1a0d13;--leaf:#7cc4a1;--chip:#222d26;--c-breakfast:#e3b341;--c-lunch:#7cc4a1;--c-dinner:#e5799f;--c-sauces:#f08a5d;--c-other:#9aa89e}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px 64px}
+.narrow{max-width:760px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+.muted{color:var(--muted)}
+/* home */
+.hero{padding:36px 0 18px}
+.hero h1{font-size:clamp(34px,7vw,56px);font-weight:700;letter-spacing:-.02em}
+.hero p{margin:10px 0 0;max-width:46ch;color:var(--muted)}
+.search{display:block;width:100%;margin:22px 0 14px;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit}
+.search::placeholder{color:var(--muted)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-weight:500;font-size:15px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip small{opacity:.7;margin-left:4px;font-variant-numeric:tabular-nums}
+.cat{margin-top:30px}
+.cat h2{font-size:22px;display:flex;align-items:center;gap:10px}
+.cat h2::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c,var(--c-other))}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+@media (min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+.card{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--c,var(--c-other));border-radius:14px;padding:16px 18px;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.card h3{font-size:20px;font-weight:700}
+.card p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.card .meta{margin-top:10px;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+.notice{margin:28px 0;padding:16px 18px;border:1.5px dashed var(--line);border-radius:14px;color:var(--muted)}
+[data-cat=breakfast]{--c:var(--c-breakfast)}[data-cat=lunch]{--c:var(--c-lunch)}[data-cat=dinner]{--c:var(--c-dinner)}[data-cat=sauces]{--c:var(--c-sauces)}
+</style>
+<style>
+/* recipe */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;padding:8px 0}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);font-size:22px;line-height:1;font-weight:700}
+.stepper button:disabled{opacity:.35;cursor:default}
+.stepper .val{min-width:104px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
+.stepper .val small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.rhead{padding:26px 0 8px;border-top:6px solid var(--c,var(--c-other));margin-top:0}
+.rhead .kicker{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c,var(--c-other))}
+.rhead h1{font-size:clamp(30px,6vw,46px);margin-top:6px;font-weight:700;letter-spacing:-.015em}
+.rhead .sub{margin:10px 0 0;font-size:18px;color:var(--muted)}
+.rhead .intro{margin:12px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-width:96px}
+.stat b{display:block;font-family:var(--display);font-size:19px}
+.stat span{font-size:13px;color:var(--muted)}
+.scalenote{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.blk{margin-top:26px}
+.blk>h2{font-size:26px;margin-bottom:10px}
+.blk>h3{font-size:20px;margin:6px 0 8px}
+.blk p{margin:0 0 12px}
+.ing{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px 16px;margin-top:10px}
+.ing h3{font-size:18px;margin:14px 0 4px}
+.ing .tools{display:flex;justify-content:space-between;gap:16px;padding-top:6px}
+.linkbtn{background:none;border:0;padding:4px 0;color:var(--muted);text-decoration:underline;font-size:14px}
+.row{display:grid;grid-template-columns:28px minmax(84px,30%) 1fr;gap:10px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+.ing .row:first-of-type{border-top:0}
+.row input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--accent)}
+.amt{font-weight:700;font-variant-numeric:tabular-nums}
+.amt.changed{color:var(--accent)}
+.nm small{display:block;color:var(--muted);font-size:14px;line-height:1.4;margin-top:2px}
+.row.done .amt,.row.done .nm span{text-decoration:line-through;opacity:.5}
+ol.steps{list-style:none;padding:0;margin:8px 0 0;counter-reset:s;display:grid;gap:14px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:38px 1fr;gap:12px}
+ol.steps li::before{content:counter(s);width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:700 18px var(--display)}
+ol.steps b{display:block}
+ul.bul{margin:8px 0;padding-left:22px}ul.bul li{margin:6px 0}
+.call{border:1.5px solid var(--line);border-left:6px solid var(--leaf);background:var(--surface);border-radius:12px;padding:14px 16px;margin-top:14px}
+.call h3{font-size:18px;margin-bottom:6px}.call p{margin:0 0 8px}.call p:last-child{margin:0}
+.tw{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-top:1px solid var(--line)}
+th{background:var(--chip);border-top:0;font-weight:700}
+.cols{display:grid;gap:12px;margin-top:12px}
+@media (min-width:720px){.cols{grid-template-columns:1fr 1fr}}
+.cols>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.cols h3{font-size:17px;margin-bottom:8px}.cols p{margin:0 0 8px}
+@media (max-width:420px){.stepper .val{min-width:88px}.row{grid-template-columns:28px minmax(70px,34%) 1fr}}
+</style>
+<div id="app" class="wrap"><div class="hero"><h1>Health Reset Recipes</h1><p class="muted">Loading your recipes…</p></div></div>
+<script>
+(function(){
+var app=document.getElementById('app');
+var CATS=[['breakfast','Breakfast & baking'],['lunch','Lunches & light meals'],['dinner','Dinners'],['sauces','Sauces & extras']];
+var recipes=[],loaded=false,failed=false,dbMissing=false,timer=null,dbRef=null,seeding='';
+var ui={q:'',cat:'all'};
+
+function el(tag,attrs){var e=document.createElement(tag);if(attrs)for(var k in attrs){if(k==='class')e.className=attrs[k];else if(k==='text')e.textContent=attrs[k];else e.setAttribute(k,attrs[k]);}
+  function add(c){if(c==null||c===false)return;if(Array.isArray(c)){c.forEach(add);return;}e.appendChild(typeof c==='string'?document.createTextNode(c):c);}
+  for(var i=2;i<arguments.length;i++)add(arguments[i]);return e;}
+function rich(text){var f=document.createDocumentFragment();String(text==null?'':text).split(/\*\*(.+?)\*\*/g).forEach(function(part,i){if(!part)return;f.appendChild(i%2?el('strong',{text:part}):document.createTextNode(part));});return f;}
+function para(text){return el('p',null,rich(text));}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
+
+/* ---------- scaling ---------- */
+var FR={'¼':.25,'½':.5,'¾':.75,'⅓':1/3,'⅔':2/3,'⅛':.125};
+var TOK=/\d+(?:\.\d+)?\s?[¼½¾⅓⅔⅛]|\d+(?:\.\d+)?|[¼½¾⅓⅔⅛]/g;
+function val(t){var m=t.match(/^(\d+(?:\.\d+)?)?\s?([¼½¾⅓⅔⅛])?$/);return (m[1]?parseFloat(m[1]):0)+(m[2]?FR[m[2]]:0);}
+var FRAC=[[0,''],[.125,'⅛'],[.25,'¼'],[1/3,'⅓'],[.5,'½'],[2/3,'⅔'],[.75,'¾'],[1,'']];
+function fmt(v,unit){
+  if(/^(g|kg|ml|l)$/i.test(unit)){if(v>=10)return String(Math.round(v));var r=Math.round(v*10)/10;return String(r);}
+  if(v>=10)return String(Math.round(v));
+  var w=Math.floor(v),f=v-w,best=FRAC[0],bd=9;
+  FRAC.forEach(function(p){var d=Math.abs(f-p[0]);if(d<bd){bd=d;best=p;}});
+  if(best[0]===1){w+=1;best=FRAC[0];}
+  if(w===0&&best[0]===0)return '⅛';
+  return (w?String(w):'')+best[1];
+}
+function scaleAmount(s,f){
+  if(f===1||!s)return s;
+  var toks=[],m;TOK.lastIndex=0;
+  while((m=TOK.exec(s)))toks.push({i:m.index,t:m[0],e:m.index+m[0].length});
+  if(!toks.length)return s;
+  var lead=s.slice(0,toks[0].i);if(!/^[\s~]*$/.test(lead))return s;
+  var pick={0:1};
+  var after=s.slice(toks[0].e);
+  if(toks[1]&&/^\s*[-–]\s*$/.test(s.slice(toks[0].e,toks[1].i)))pick[1]=1,after=s.slice(toks[1].e);
+  var unitLed=/^\s*(g|kg|ml|l|tsp|tbsp|cups?)\b/i.test(after);
+  toks.forEach(function(k,n){
+    if(pick[n])return;
+    if(s.charAt(k.e)==='%'||/^\s?(cm|mm|°)/.test(s.slice(k.e)))return;
+    var before=s.slice(0,k.i);
+    var open=(before.match(/\(/g)||[]).length-(before.match(/\)/g)||[]).length;
+    if(unitLed&&open>0)pick[n]=1;
+    else if(/\bin\s+~?\s*$/.test(before))pick[n]=1;
+  });
+  var out='',pos=0;
+  toks.forEach(function(k,n){
+    out+=s.slice(pos,k.i);
+    if(pick[n]){var u=(s.slice(k.e).match(/^\s*(g|kg|ml|l|tsp|tbsp|cups?)\b/i)||[,''])[1];out+=fmt(val(k.t)*f,u);}else out+=k.t;
+    pos=k.e;
+  });
+  return plur(out+s.slice(pos));
+}
+var WORDS='tin|cube|clove|knob|punnet|round|sprig|steak';
+function plur(s){
+  function fix(num,word){var v=val(num);var w=word.replace(/s$/,'');return v===1?w:w+'s';}
+  s=s.replace(new RegExp('^(\\S+)(\\s+(?:x\\s+\\d+\\s?(?:g|ml)\\s+)?)('+WORDS+')s?\\b'),function(m,num,mid,w){return /^[\d¼½¾⅓⅔⅛.]+$/.test(num)?num+mid+fix(num,w):m;});
+  s=s.replace(new RegExp('(\\((?:~|about\\s)?)([\\d¼½¾⅓⅔⅛.]+)(\\s+)('+WORDS+')s?\\b','g'),function(m,a,num,sp,w){return a+num+sp+fix(num,w);});
+  return s;
+}
+function scaleTitle(t,f){
+  var s=String(t||'').replace(/\s*\(double for \d+\)/i,'');
+  if(f===1)return s;
+  return s.replace(/\b(serves|makes)\s+(\d+)/gi,function(_,w,n){return w+' '+fmt(parseInt(n,10)*f,'');});
+}
+
+/* ---------- helpers ---------- */
+function catLabel(r){for(var i=0;i<CATS.length;i++)if(CATS[i][0]===r.category)return CATS[i][1];return r.categoryLabel||'Other';}
+function sorted(list){return list.slice().sort(function(a,b){var ca=CATS.findIndex(function(c){return c[0]===a.category}),cb=CATS.findIndex(function(c){return c[0]===b.category});ca=ca<0?99:ca;cb=cb<0?99:cb;return ca-cb||(a.order||0)-(b.order||0)||String(a.title).localeCompare(b.title);});}
+function haystack(r){var s=[r.title,r.subtitle,catLabel(r)];(r.blocks||[]).forEach(function(b){if(b.type==='ingredients')(b.groups||[]).forEach(function(g){(g.items||[]).forEach(function(i){s.push(i.name);});});});return s.join(' ').toLowerCase();}
+function unitWord(label,n){if(n!==1)return label;return label==='sandwiches'?'sandwich':label.replace(/s$/,'');}
+
+/* ---------- home ---------- */
+function renderHome(){
+  app.className='wrap';app.textContent='';
+  var q=ui.q.trim().toLowerCase();
+  var shown=sorted(recipes).filter(function(r){return (ui.cat==='all'||r.category===ui.cat)&&(!q||haystack(r).indexOf(q)>-1);});
+  app.appendChild(el('div',{class:'hero'},el('h1',{text:'Health Reset Recipes'}),
+    el('p',{text:'Low-salt, plant-based and built around blood pressure. Open a recipe and change the servings: the ingredient amounts follow.'})));
+  var search=el('input',{class:'search',type:'search',id:'q',placeholder:'Search recipes or ingredients, e.g. chickpeas',autocomplete:'off','aria-label':'Search recipes or ingredients'});
+  search.value=ui.q;
+  search.addEventListener('input',function(){ui.q=search.value;var pos=search.selectionStart;renderHome();var s=document.getElementById('q');s.focus();try{s.setSelectionRange(pos,pos);}catch(e){}});
+  app.appendChild(search);
+  var chips=el('div',{class:'chips',role:'group','aria-label':'Categories'});
+  function chip(key,label,count){var b=el('button',{class:'chip',type:'button','aria-pressed':String(ui.cat===key)},label,el('small',{text:String(count)}));b.addEventListener('click',function(){ui.cat=key;renderHome();});chips.appendChild(b);}
+  chip('all','All',recipes.length);
+  var present={};recipes.forEach(function(r){present[r.category]=(present[r.category]||0)+1;});
+  var known=CATS.map(function(c){return c[0]});
+  CATS.forEach(function(c){if(present[c[0]])chip(c[0],c[1],present[c[0]]);});
+  Object.keys(present).forEach(function(k){if(known.indexOf(k)<0){var r=recipes.filter(function(x){return x.category===k})[0];chip(k,catLabel(r),present[k]);}});
+  app.appendChild(chips);
+  if(failed&&!loaded)app.appendChild(el('div',{class:'notice',text:"Can't load the recipes yet. Connect to the internet once and they'll be saved on this device."}));
+  else if(!loaded)app.appendChild(el('div',{class:'notice',text:'Loading recipes…'}));
+  else if(!recipes.length){
+    var box=el('div',{class:'notice'},el('p',{text:'No recipes in the book yet.'}));
+    app.appendChild(box);
+  }
+  else if(!shown.length)app.appendChild(el('div',{class:'notice',text:'Nothing matches that search. Try an ingredient like "tofu" or "beans".'}));
+  var groups={},order=[];
+  shown.forEach(function(r){if(!groups[r.category]){groups[r.category]=[];order.push(r.category);}groups[r.category].push(r);});
+  order.forEach(function(k){
+    var sec=el('section',{class:'cat','data-cat':k},el('h2',{text:catLabel(groups[k][0])}));
+    var g=el('div',{class:'grid'});
+    groups[k].forEach(function(r){
+      var a=el('a',{class:'card',href:'#r-'+r.id,'data-cat':r.category},el('h3',{text:r.title}),r.subtitle?el('p',{text:r.subtitle}):null,r.meta?el('div',{class:'meta',text:r.meta}):null);
+      g.appendChild(a);
+    });
+    sec.appendChild(g);app.appendChild(sec);
+  });
+}
+
+/* ---------- recipe ---------- */
+function renderRecipe(id){
+  var r=recipes.filter(function(x){return x.id===id})[0];
+  if(!r){app.className='wrap narrow';app.textContent='';
+    app.appendChild(el('p',null,el('a',{href:'#home',class:'back',text:'← All recipes'})));
+    app.appendChild(el('div',{class:'notice',text:loaded?'That recipe was not found.':'Loading recipe…'}));return;}
+  var base=(r.base&&r.base.servings)||1,label=(r.base&&r.base.label)||'servings';
+  var saved=store('rb:serv:'+id);var n=(typeof saved==='number'&&saved>=1)?saved:base;
+  var ticks=store('rb:tick:'+id)||{};
+  var showNotes=store('rb:notes')===true;
+  var y0=0;
+  function draw(){
+    var f=n/base;
+    app.className='';app.textContent='';
+    var dec=el('button',{type:'button','aria-label':'Fewer '+label,text:'−'}),inc=el('button',{type:'button','aria-label':'More '+label,text:'+'});
+    dec.disabled=n<=1;inc.disabled=n>=48;
+    dec.addEventListener('click',function(){n=Math.max(1,n-1);store('rb:serv:'+id,n);y0=window.scrollY;draw();});
+    inc.addEventListener('click',function(){n=Math.min(48,n+1);store('rb:serv:'+id,n);y0=window.scrollY;draw();});
+    var v=el('div',{class:'val','aria-live':'polite'},n+' '+unitWord(label,n),f!==1?el('small',{text:'original: '+base}):null);
+    var bar=el('div',{class:'bar'},el('div',{class:'in'},el('a',{class:'back',href:'#home',text:'← Recipes'}),el('div',{class:'stepper',role:'group','aria-label':'Change amount made'},dec,v,inc)));
+    app.appendChild(bar);
+    var w=el('div',{class:'wrap narrow','data-cat':r.category});
+    var head=el('header',{class:'rhead'},el('div',{class:'kicker',text:catLabel(r)}),el('h1',{text:r.title}));
+    if(r.subtitle)head.appendChild(el('p',{class:'sub',text:r.subtitle}));
+    var intro=Array.isArray(r.intro)?r.intro:(r.intro?[r.intro]:[]);
+    intro.forEach(function(t){head.appendChild(el('p',{class:'intro'},rich(t)));});
+    w.appendChild(head);
+    if(f!==1){var note=el('p',{class:'scalenote'},'Ingredient amounts are scaled to '+n+' '+unitWord(label,n)+'. Quantities written inside the method steps are for the original recipe.');
+      var reset=el('button',{type:'button',class:'linkbtn',text:'Back to original'});reset.addEventListener('click',function(){n=base;store('rb:serv:'+id,n);y0=window.scrollY;draw();});
+      note.appendChild(document.createTextNode(' '));note.appendChild(reset);w.appendChild(note);}
+    (r.blocks||[]).forEach(function(b,bi){var node=renderBlock(b,bi,f);if(node)w.appendChild(node);});
+    app.appendChild(w);
+    window.scrollTo(0,y0);
+  }
+  function renderBlock(b,bi,f){
+    var t=b.type;
+    if(t==='h')return el('div',{class:'blk'},el('h2',{text:b.text}));
+    if(t==='h2')return el('div',{class:'blk'},el('h3',{text:b.text}));
+    if(t==='p')return el('div',{class:'blk'},para(b.text));
+    if(t==='stats'){return el('div',{class:'stats'},(b.items||[]).map(function(i){var v=i.value;if(f!==1&&/^[\d–-]+\s+(servings?|portions?|muffins?|sandwiches|sandwich|pizzas?)\b/i.test(v)){var num=v.match(/^[\d–-]+/)[0],rest=v.slice(num.length).replace(/^\s+/,'');var sn=scaleAmount(num,f);v=sn+' '+unitWord(rest.split(/\s+/)[0].replace(/^servings?$/i,'servings').replace(/^portions?$/i,'portions').replace(/^muffins?$/i,'muffins').replace(/^pizzas?$/i,'pizzas').replace(/^sandwich(es)?$/i,'sandwiches'),parseFloat(sn)===1?1:2)+rest.replace(/^\S+/,'');}return el('div',{class:'stat'},el('b',{text:v}),el('span',{text:i.label}));}));}
+    if(t==='ingredients'){
+      var sc=b.scale!==false,ff=sc?f:1;
+      var box=el('div',{class:'blk'});
+      box.appendChild(el('h2',{text:scaleTitle(b.title||'Ingredients',ff)}));
+      var list=el('div',{class:'ing'});
+      var tools=el('div',{class:'tools'});var clear=el('button',{type:'button',class:'linkbtn',text:'Untick all'});
+      clear.addEventListener('click',function(){Object.keys(ticks).forEach(function(k){if(k.indexOf(bi+'-')===0)delete ticks[k];});store('rb:tick:'+id,ticks);y0=window.scrollY;draw();});
+      var nt=el('button',{type:'button',class:'linkbtn',text:showNotes?'Hide notes':'Show notes','aria-pressed':String(showNotes)});
+      nt.addEventListener('click',function(){showNotes=!showNotes;store('rb:notes',showNotes);y0=window.scrollY;draw();});
+      tools.appendChild(nt);tools.appendChild(clear);list.appendChild(tools);
+      (b.groups||[]).forEach(function(g,gi){
+        if(g.title)list.appendChild(el('h3',{text:g.title}));
+        (g.items||[]).forEach(function(it,ii){
+          var key=bi+'-'+gi+'-'+ii,cid='c'+key;
+          var cb=el('input',{type:'checkbox',id:cid});cb.checked=!!ticks[key];
+          var amt=scaleAmount(it.amount||'',ff);
+          var row=el('label',{class:'row'+(ticks[key]?' done':''),for:cid},cb,el('span',{class:'amt'+(amt!==it.amount?' changed':''),text:amt}),
+            el('span',{class:'nm'},el('span',{text:it.name}),(showNotes&&it.note)?el('small',{text:it.note}):null));
+          cb.addEventListener('change',function(){if(cb.checked)ticks[key]=1;else delete ticks[key];store('rb:tick:'+id,ticks);row.classList.toggle('done',cb.checked);});
+          list.appendChild(row);
+        });
+      });
+      box.appendChild(list);return box;
+    }
+    if(t==='steps'){var ol=el('ol',{class:'steps'});(b.items||[]).forEach(function(s){ol.appendChild(el('li',null,el('div',null,s.lead?el('b',{text:s.lead}):null,el('span',null,rich(s.text)))));});return el('div',{class:'blk'},ol);}
+    if(t==='bullets'){var ul=el('ul',{class:'bul'});(b.items||[]).forEach(function(s){ul.appendChild(el('li',null,s.lead?el('strong',{text:s.lead+' '}):null,rich(s.text)));});return el('div',{class:'blk'},ul);}
+    if(t==='callout'){var c=el('div',{class:'call'});if(b.title)c.appendChild(el('h3',{text:b.title}));(b.text||[]).forEach(function(x){c.appendChild(para(x));});return c;}
+    if(t==='table'){var tb=el('table'),th=el('tr');(b.headers||[]).forEach(function(h){th.appendChild(el('th',{text:h}));});tb.appendChild(el('thead',null,th));
+      var body=el('tbody');(b.rows||[]).forEach(function(rw){var tr=el('tr');rw.forEach(function(c){var td=el('td');String(c).split('\n').forEach(function(line,li){if(li)td.appendChild(document.createElement('br'));td.appendChild(rich(line));});tr.appendChild(td);});body.appendChild(tr);});
+      tb.appendChild(body);return el('div',{class:'tw'},tb);}
+    if(t==='columns'){var cols=el('div',{class:'cols'});(b.cells||[]).forEach(function(lines,ci){var d=el('div');d.appendChild(el('h3',{text:(b.headers||[])[ci]||''}));(lines||[]).forEach(function(x){d.appendChild(para(x));});cols.appendChild(d);});return el('div',{class:'blk'},cols);}
+    return null;
+  }
+  draw();
+}
+
+/* ---------- routing ---------- */
+function route(){
+  var h=location.hash.replace(/^#/,'');
+  if(h.indexOf('r-')===0)renderRecipe(h.slice(2));else{renderHome();}
+  if(h.indexOf('r-')!==0)window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+route();
+
+/* ---------- data: recipes.json, cached on the device ---------- */
+function setData(list){
+  clearTimeout(timer);loaded=true;failed=false;
+  recipes=list.filter(function(x){return x&&x.id;});
+  var h=location.hash.replace(/^#/,'');
+  if(h.indexOf('r-')===0&&app.querySelector('.bar'))return;
+  route();
+}
+var cached=store('rb:data');
+if(Array.isArray(cached)&&cached.length)setData(cached);
+timer=setTimeout(function(){if(!loaded){failed=true;route();}},10000);
+fetch('recipes.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('http');return r.json();}).then(function(list){
+  if(!Array.isArray(list))throw new Error('shape');
+  if(JSON.stringify(list)!==JSON.stringify(cached)){store('rb:data',list);setData(list);}
+  else if(!loaded)setData(list);
+}).catch(function(){if(!loaded){clearTimeout(timer);failed=true;route();}});
+if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+})();
+</script>
+</body>
+</html>
